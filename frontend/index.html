@@ -1,0 +1,41 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Asset Portal (Demo)</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header>
+      <h1>Asset Tracking Portal</h1>
+      <p>Generalized demo: equipment, inventory, or any records.</p>
+    </header>
+
+    <section class="panel">
+      <h2>Create / Update Asset</h2>
+      <form id="asset-form">
+        <label>Asset ID (optional for update): <input id="assetId" placeholder="leave blank to auto-generate"></label>
+        <label>Name: <input id="name" required></label>
+        <label>Status: <input id="status" placeholder="e.g., active, stored, in-transit"></label>
+        <label>Location: <input id="location" placeholder="e.g., Building A / Shelf 2"></label>
+        <label>Metadata (JSON): <textarea id="metadata" placeholder='{"priority":"low"}'></textarea></label>
+        <button type="submit">Save</button>
+      </form>
+      <div id="form-msg"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Assets</h2>
+      <button id="refresh">Refresh</button>
+      <ul id="list"></ul>
+    </section>
+
+    <footer>
+      <small>Powered by AWS Lambda, DynamoDB, API Gateway (HTTP API), S3 static hosting.</small>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,83 @@
+
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Serverless asset portal (generalized asset data)
+
+Globals:
+  Function:
+    Runtime: python3.9
+    Timeout: 10
+    MemorySize: 256
+    Architectures:
+      - x86_64
+
+Resources:
+  AssetTable:
+    Type: AWS::Serverless::SimpleTable
+    Properties:
+      TableName: !Sub "${AWS::StackName}-Assets"
+      PrimaryKey:
+        Name: assetId
+        Type: String
+      SSESpecification:
+        SSEEnabled: true
+
+  AssetApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowCredentials: false
+        AllowHeaders:
+          - "*"
+        AllowMethods:
+          - GET
+          - POST
+          - DELETE
+          - OPTIONS
+        AllowOrigins:
+          - "*"
+
+  AssetFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: handlers.router
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref AssetTable
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref AssetTable
+      Events:
+        GetAll:
+          Type: HttpApi
+          Properties:
+            Path: /assets
+            Method: GET
+            ApiId: !Ref AssetApi
+        GetOne:
+          Type: HttpApi
+          Properties:
+            Path: /assets/{id}
+            Method: GET
+            ApiId: !Ref AssetApi
+        CreateOrUpdate:
+          Type: HttpApi
+          Properties:
+            Path: /assets
+            Method: POST
+            ApiId: !Ref AssetApi
+        DeleteOne:
+          Type: HttpApi
+          Properties:
+            Path: /assets/{id}
+            Method: DELETE
+            ApiId: !Ref AssetApi
+
+Outputs:
+  ApiUrl:
+    Description: HTTP API base URL
+    Value: !GetAtt AssetApi.ApiEndpoint
+  TableName:
+    Description: DynamoDB table name
+    Value: !Ref AssetTable

@@ -1,0 +1,14 @@
+
+* { box-sizing: border-box; }
+body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 0; }
+header { padding: 16px 20px; border-bottom: 1px solid #ddd; }
+header h1 { margin: 0 0 4px 0; }
+.panel { padding: 16px 20px; border-bottom: 1px solid #eee; }
+label { display: block; margin: 8px 0; }
+input, textarea { width: 100%; padding: 8px; }
+button { padding: 8px 12px; cursor: pointer; }
+#list { list-style: none; padding: 0; }
+.asset { padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 6px; }
+.asset header { display: flex; justify-content: space-between; align-items: center; border: none; padding: 0; }
+.asset pre { background: #f7f7f7; padding: 8px; border-radius: 4px; overflow: auto; }
+footer { padding: 14px 20px; color: #666; }
